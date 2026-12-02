@@ -1,6 +1,6 @@
 # Snowflake Snowpipe and Data Loading - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 2edefc322*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -19,18 +19,9 @@ material and the repository holds no record of an end-to-end run, so this docume
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    files["Source files - (S3 bucket, CSV/JSON)"] -->|are read through| stage["raw_data_stage - (external stage + storage integration)"]
-    stage -->|feeds| copy["COPY INTO - (bulk, user warehouse)"]
-    stage -->|feeds| pipe["customer_pipe - (Snowpipe, serverless, AUTO_INGEST)"]
-    fmt["csv_format, json_format, parquet_format - (file formats)"] -->|parse files for| copy
-    fmt -->|parse files for| pipe
-    copy -->|loads| tables["SNOWPIPE_RAW.STAGING tables - (Snowflake tables)"]
-    pipe -->|loads| tables
-    events["Bucket event notifications - (cloud queue)"] -.->|notify| pipe
-    tables -->|are audited by| hist["COPY_HISTORY, PIPE_USAGE_HISTORY - (INFORMATION_SCHEMA)"]
-```
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
+
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 Both loading paths share one stage and the same file formats. Only the trigger and the compute differ: a person with a
 warehouse for `COPY INTO`, and a bucket event with Snowflake-managed compute for the pipe.

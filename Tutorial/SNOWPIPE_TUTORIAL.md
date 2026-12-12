@@ -204,7 +204,7 @@ processing.
 
 - [Data Loading Documentation](https://docs.snowflake.com/en/user-guide/data-load-overview)
 - [Snowpipe Documentation](https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro)
-- [Quick Start - Data Loading](https://quickstarts.snowflake.com/guide/data_loading/)
+- [Snowflake docs - Data Loading](https://docs.snowflake.com/en/user-guide/data-load-overview)
 - [COPY INTO Command Reference](https://docs.snowflake.com/en/sql-reference/sql/copy-into-table)
 
 ## ⚠️ Disclaimer

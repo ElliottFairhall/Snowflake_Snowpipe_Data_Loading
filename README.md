@@ -53,3 +53,7 @@ ______________________________________________________________________
 ## Author
 
 **Elliott Fairhall** *Data Engineering Educational Series*
+
+______________________________________________________________________
+
+More projects on [Data Flakes](https://www.data-flakes.dev/projects/).
